@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>EnergyFlow Insights</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "surface-container-highest": "#353436",
+                "secondary": "#ffb77f",
+                "secondary-container": "#ff8a00",
+                "inverse-surface": "#e5e1e4",
+                "tertiary-fixed-dim": "#e6bfa0",
+                "on-tertiary-container": "#97775b",
+                "on-tertiary": "#432b15",
+                "on-primary-container": "#777c97",
+                "on-secondary-fixed": "#2f1500",
+                "on-tertiary-fixed": "#2b1704",
+                "surface-container": "#201f21",
+                "surface-variant": "#353436",
+                "inverse-on-surface": "#313032",
+                "on-primary-fixed-variant": "#41455e",
+                "primary-fixed-dim": "#c1c5e3",
+                "secondary-fixed-dim": "#ffb77f",
+                "on-background": "#e5e1e4",
+                "on-tertiary-fixed-variant": "#5c4129",
+                "on-primary-fixed": "#151a31",
+                "background-pure": "#000000",
+                "on-secondary-fixed-variant": "#6f3900",
+                "tertiary-container": "#1f0d00",
+                "surface": "#131315",
+                "surface-tint": "#c1c5e3",
+                "accent-yellow": "#FFD600",
+                "surface-bright": "#39393b",
+                "on-surface-variant": "#c7c5ce",
+                "surface-container-high": "#2a2a2c",
+                "primary": "#c1c5e3",
+                "primary-fixed": "#dde1ff",
+                "on-secondary": "#4e2600",
+                "tertiary": "#e6bfa0",
+                "surface-dim": "#131315",
+                "outline": "#919097",
+                "error-container": "#93000a",
+                "tertiary-fixed": "#ffdcc0",
+                "surface-container-low": "#1c1b1d",
+                "on-primary": "#2a2f47",
+                "on-secondary-container": "#613100",
+                "inverse-primary": "#585d77",
+                "secondary-fixed": "#ffdcc4",
+                "background": "#131315",
+                "surface-navy": "#161C38",
+                "primary-container": "#0b1026",
+                "error": "#ffb4ab",
+                "surface-container-lowest": "#0e0e10",
+                "on-error-container": "#ffdad6",
+                "outline-variant": "#46464d",
+                "on-error": "#690005",
+                "on-surface": "#e5e1e4"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "stack-lg": "2rem",
+                "safe-area-bottom": "env(safe-area-inset-bottom)",
+                "gutter": "1.25rem",
+                "safe-area-top": "env(safe-area-inset-top)",
+                "stack-md": "1rem",
+                "stack-sm": "0.5rem"
+        },
+        "fontFamily": {
+                "label-caps": [
+                        "JetBrains Mono"
+                ],
+                "body-lg": [
+                        "Hanken Grotesk"
+                ],
+                "data-point": [
+                        "JetBrains Mono"
+                ],
+                "headline-lg": [
+                        "Hanken Grotesk"
+                ],
+                "display-score": [
+                        "Hanken Grotesk"
+                ],
+                "headline-md": [
+                        "Hanken Grotesk"
+                ],
+                "body-md": [
+                        "Hanken Grotesk"
+                ]
+        },
+        "fontSize": {
+                "label-caps": [
+                        "12px",
+                        {
+                                "lineHeight": "16px",
+                                "letterSpacing": "0.05em",
+                                "fontWeight": "500"
+                        }
+                ],
+                "body-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "28px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "data-point": [
+                        "14px",
+                        {
+                                "lineHeight": "20px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-lg": [
+                        "32px",
+                        {
+                                "lineHeight": "40px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "display-score": [
+                        "48px",
+                        {
+                                "lineHeight": "56px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "headline-md": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "24px",
+                                "fontWeight": "400"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+  body { background-color: #000000; color: #e5e1e4; }
+</style>
+</head>
+<body class="bg-background-pure text-on-surface antialiased min-h-screen flex flex-col items-center">
+<div class="w-full max-w-[480px] min-h-screen relative flex flex-col pb-safe-area-bottom pt-safe-area-top overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-gutter py-stack-sm bg-background-pure dark:bg-background-pure max-w-[480px] mx-auto md:relative lg:max-w-none lg:w-full">
+<div class="font-headline-md text-headline-md font-bold text-secondary-container">EnergyFlow</div>
+<div class="flex items-center gap-4">
+<button class="text-primary dark:text-primary hover:bg-surface-container-highest transition-colors p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">account_circle</span>
+</button>
+<button class="text-primary dark:text-primary hover:bg-surface-container-highest transition-colors p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-gutter pt-20 pb-28 flex flex-col gap-stack-lg">
+<!-- Chart Section -->
+<section class="flex flex-col gap-stack-md">
+<h1 class="font-headline-md text-headline-md text-on-surface">Weekly Overview</h1>
+<div class="bg-surface-navy rounded-xl p-6 flex flex-col gap-6 shadow-sm border border-outline-variant/10">
+<div class="flex justify-between items-center">
+<h2 class="font-body-md text-body-md text-on-surface-variant">Sleep vs Energy</h2>
+<span class="font-label-caps text-label-caps text-secondary-container bg-secondary-container/10 px-3 py-1 rounded-full">LAST 7 DAYS</span>
+</div>
+<!-- Faux Bar Chart -->
+<div class="h-48 flex items-end justify-between gap-2 mt-4 relative">
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-20">
+<div class="border-b border-outline w-full h-0"></div>
+<div class="border-b border-outline w-full h-0"></div>
+<div class="border-b border-outline w-full h-0"></div>
+<div class="border-b border-outline w-full h-0"></div>
+</div>
+<!-- Mon -->
+<div class="flex flex-col items-center gap-2 w-full z-10 relative group">
+<div class="w-full flex justify-center items-end gap-1 h-36">
+<div class="w-2 md:w-3 bg-primary/60 rounded-t-sm" style="height: 60%;"></div>
+<div class="w-2 md:w-3 bg-secondary-container rounded-t-sm" style="height: 40%;"></div>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant mt-2">M</span>
+</div>
+<!-- Tue -->
+<div class="flex flex-col items-center gap-2 w-full z-10 relative group">
+<div class="w-full flex justify-center items-end gap-1 h-36">
+<div class="w-2 md:w-3 bg-primary/60 rounded-t-sm" style="height: 75%;"></div>
+<div class="w-2 md:w-3 bg-secondary-container rounded-t-sm" style="height: 60%;"></div>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant mt-2">T</span>
+</div>
+<!-- Wed -->
+<div class="flex flex-col items-center gap-2 w-full z-10 relative group">
+<div class="w-full flex justify-center items-end gap-1 h-36">
+<div class="w-2 md:w-3 bg-primary/60 rounded-t-sm" style="height: 50%;"></div>
+<div class="w-2 md:w-3 bg-secondary-container rounded-t-sm" style="height: 30%;"></div>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant mt-2">W</span>
+</div>
+<!-- Thu -->
+<div class="flex flex-col items-center gap-2 w-full z-10 relative group">
+<div class="w-full flex justify-center items-end gap-1 h-36">
+<div class="w-2 md:w-3 bg-primary/60 rounded-t-sm" style="height: 85%;"></div>
+<div class="w-2 md:w-3 bg-secondary-container rounded-t-sm" style="height: 80%;"></div>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant mt-2">T</span>
+</div>
+<!-- Fri -->
+<div class="flex flex-col items-center gap-2 w-full z-10 relative group">
+<div class="w-full flex justify-center items-end gap-1 h-36">
+<div class="w-2 md:w-3 bg-primary/60 rounded-t-sm" style="height: 65%;"></div>
+<div class="w-2 md:w-3 bg-secondary-container rounded-t-sm" style="height: 50%;"></div>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant mt-2">F</span>
+</div>
+<!-- Sat -->
+<div class="flex flex-col items-center gap-2 w-full z-10 relative group">
+<div class="w-full flex justify-center items-end gap-1 h-36">
+<div class="w-2 md:w-3 bg-primary/60 rounded-t-sm" style="height: 90%;"></div>
+<div class="w-2 md:w-3 bg-secondary-container rounded-t-sm" style="height: 95%;"></div>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant mt-2">S</span>
+</div>
+<!-- Sun -->
+<div class="flex flex-col items-center gap-2 w-full z-10 relative group">
+<div class="w-full flex justify-center items-end gap-1 h-36">
+<div class="w-2 md:w-3 bg-primary/60 rounded-t-sm" style="height: 70%;"></div>
+<div class="w-2 md:w-3 bg-secondary-container rounded-t-sm" style="height: 65%;"></div>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant mt-2">S</span>
+</div>
+</div>
+<div class="flex justify-center gap-6 mt-2 border-t border-outline-variant/20 pt-4">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary/60"></div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Sleep (hrs)</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-secondary-container"></div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Energy</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid Metrics -->
+<section class="grid grid-cols-2 gap-4">
+<!-- Sleep Regularity -->
+<div class="bg-surface-container-low rounded-xl p-5 flex flex-col gap-3 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-16 h-16 bg-primary/5 rounded-bl-full -z-0"></div>
+<div class="flex items-center gap-2 relative z-10">
+<span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 0;">schedule</span>
+<h3 class="font-label-caps text-label-caps text-on-surface-variant">수면 규칙성</h3>
+</div>
+<div class="flex flex-col relative z-10">
+<span class="font-display-score text-display-score text-on-surface">85<span class="text-headline-md">%</span></span>
+<span class="font-body-md text-body-md text-primary mt-1">+5% from last wk</span>
+</div>
+</div>
+<!-- Caffeine Sensitivity -->
+<div class="bg-surface-container-low rounded-xl p-5 flex flex-col gap-3 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-16 h-16 bg-secondary-container/5 rounded-bl-full -z-0"></div>
+<div class="flex items-center gap-2 relative z-10">
+<span class="material-symbols-outlined text-secondary-container text-[20px]" style="font-variation-settings: 'FILL' 0;">coffee</span>
+<h3 class="font-label-caps text-label-caps text-on-surface-variant">카페인 민감도</h3>
+</div>
+<div class="flex flex-col relative z-10">
+<span class="font-headline-lg text-headline-lg text-on-surface mt-2">Moderate</span>
+<span class="font-body-md text-body-md text-secondary mt-2">Peak: 2PM</span>
+</div>
+</div>
+</section>
+<!-- Insight Card -->
+<section>
+<div class="bg-surface-navy border-l-4 border-secondary-container rounded-r-xl rounded-l-sm p-6 shadow-md relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-r from-secondary-container/5 to-transparent pointer-events-none"></div>
+<div class="flex gap-4 items-start relative z-10">
+<div class="bg-surface-container-highest p-2 rounded-full shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary-container" style="font-variation-settings: 'FILL' 1;">tips_and_updates</span>
+</div>
+<div class="flex flex-col gap-2">
+<h4 class="font-body-lg text-body-lg text-on-surface font-semibold">Key Insight</h4>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">지난주보다 1시간 더 잤을 때 에너지가 <span class="text-secondary-container font-semibold">15% 상승</span>했습니다.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-gutter pb-safe-area-bottom pt-2 bg-surface-container-lowest/80 backdrop-blur-md max-w-[480px] mx-auto md:hidden">
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary cursor-pointer gap-1 w-16">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 0;">bolt</span>
+<span class="font-label-caps text-[10px] uppercase tracking-wider">Dashboard</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container text-secondary-container rounded-full px-4 py-1 cursor-pointer gap-1 scale-90 transition-transform duration-200 w-20">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-label-caps text-[10px] uppercase tracking-wider font-bold">Insights</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary cursor-pointer gap-1 w-16">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 0;">edit_note</span>
+<span class="font-label-caps text-[10px] uppercase tracking-wider">Journal</span>
+</div>
+</nav>
+</div>
+</body></html>
