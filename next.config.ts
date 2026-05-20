@@ -8,4 +8,5 @@ const withSerwist = withSerwistInit({
 
 export default withSerwist({
   reactCompiler: true,
+  turbopack: {},
 });
